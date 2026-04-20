@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: white; }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .navbar i { font-size: 22px; margin-right: 10px; cursor: pointer; }
+
+        .container { padding: 20px; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .secure {
+            color: black;
+            font-size: 14px;
+            width: 130px;
+            height: auto;
+            text-align: center;
+            padding: 0px;
+            margin: 0px;
+            display: flex;
+            align-items: center;
+        }
+        .secure i {
+            color: #55d5ff;
+            font-size: 20px;
+            padding-left: 15px;
+        }
+        .secure h3{
+            width: auto;
+        }
+        .highlight-text {
+            background-color: rgba(135, 206, 250, 0.2);
+            color: #1E90FF;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .payment-option {
+            margin-top: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .payment-method h5 {
+            flex-grow: 1;
+            margin: 0;
+        }
+
+        .payment-method i {
+            font-size: 15px;
+            padding: 5px;
+            color: gray;
+        }
+
+        .hello {
+            margin-left: auto;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .radio-option img { 
+            width: 35px; 
+            height: 35px; 
+            border: 1px black solid;
+            padding: 2px;
+            border-radius: 50%;
+            margin-left: 10px;
+         }
+        .radio-option input {
+            display: block; /* Hide the radio button */
+        }
+
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .bottom-bar .price { font-size: 18px; font-weight: bold; }
+        .bottom-bar button {
+            background-color: gray;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: not-allowed;
+        }
+        .bottom-bar button.enabled {
+            background-color: #1a3bb3;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <i class="fas fa-arrow-left"></i> PAYMENT
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h3>Select Payment Method</h3>
+            <div class="secure">
+                <i class="fas fa-shield"></i> 100% Safe Payment 
+            </div>
+        </div>
+
+        <div class="highlight-text">स्पेशल ऑफर केवल ₹1 में वीडियो कॉल |</div>
+
+        <div class="payment-option">PAY ONLINE</div>
+
+        <div class="payment-method">
+          <i class="fas fa-credit-card"></i>
+          <h5>UPI (GPay / PhonePe / Paytm)</h5>
+          <i class="hello fas fa-chevron-down"></i>
+        </div>
+
+        <div class="radio-option" onclick="selectPaymentMethod(this)">
+            <input type="radio" name="payment" id="phonepe" />
+            PhonePe - <span style="color: green;">स्पेशल ऑफर केवल ₹1</span>
+            <img src="https://w7.pngwing.com/pngs/332/615/png-transparent-phonepe-india-unified-payments-interface-india-purple-violet-text-thumbnail.png" alt="PhonePe">
+        </div>
+
+        <div class="radio-option" onclick="selectPaymentMethod(this)">
+            <input type="radio" name="payment" id="paytm" />
+            Paytm - <span style="color: green;">स्पेशल ऑफर केवल ₹1</span>
+            <img src="https://assetscdn1.paytm.com/images/catalog/view_item/2832559/1725599834382.png" alt="Paytm">
+        </div>
+
+        <div class="radio-option" onclick="selectPaymentMethod(this)">
+            <input type="radio" name="payment" id="gpay" />
+            GPay - <span style="color: green;">स्पेशल ऑफर केवल ₹1</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="GPay">
+        </div>
+    </div>
+
+    <div class="bottom-bar">
+        <div class="price">₹1.00</div>
+        <button onclick="window.location.href='pin.php';" id="payButton" class="disabled" disabled>Pay Now</button>
+    </div>
+
+    <script>
+        function selectPaymentMethod(element) {
+            const radioButton = element.querySelector('input');
+            radioButton.checked = true;
+
+            const button = document.getElementById('payButton');
+            button.classList.add('enabled');
+            button.removeAttribute('disabled');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANCE - होम</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --primary-light: #d2e3fc;
+            --primary-dark: #0b57d0;
+            --secondary-color: #ffffff;
+            --accent-color: #0f9d58;
+            --warning-color: #fbbc04;
+            --danger-color: #ea4335;
+            --text-color: #202124;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e8eaed;
+            --dark-gray: #5f6368;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-hover: 0 8px 15px rgba(0,0,0,0.2);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow-hover);
+            text-align: center;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .pin-container {
+            margin-top: 1.5rem;
+        }
+
+        #pinInput {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 1rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        #pinInput:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.25);
+        }
+
+        #pinMessage {
+            color: var(--primary-color);
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* PIN Dots Style */
+        .pin-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .pin-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--medium-gray);
+            transition: var(--transition);
+        }
+
+        .pin-dot.filled {
+            background-color: var(--primary-color);
+        }
+
+        /* Disclaimer Modal */
+        .disclaimer-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .disclaimer-content {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 450px;
+            box-shadow: var(--shadow-hover);
+            text-align: center;
+            animation: modalSlideIn 0.3s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .disclaimer-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .disclaimer-content p {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .disclaimer-content ul {
+            text-align: left;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .disclaimer-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .disclaimer-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            justify-content: center;
+        }
+
+        .disclaimer-checkbox input {
+            margin-right: 0.5rem;
+            width: 18px;
+            height: 18px;
+        }
+
+        .disclaimer-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-accept, .btn-decline {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-accept {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-decline {
+            background-color: var(--medium-gray);
+            color: var(--text-color);
+        }
+
+        /* App Container */
+        .app-container {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-bottom: 70px; /* Space for bottom nav */
+        }
+
+        /* Page Styles */
+        .page {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* Header Styles */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+            color: var(--secondary-color);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-icon {
+            fill: var(--secondary-color);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .icon {
+            font-size: 1.2rem;
+            vertical-align: middle;
+        }
+
+        /* Main Content */
+        .page-content {
+            flex: 1;
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+        }
+
+        /* Category Grid - Fixed 2 columns */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .category-card {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1rem;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 8px;
+        }
+
+        .card-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .card-desc {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+        }
+
+        /* Khata Page Styles */
+        .khata-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            padding-top: 10px;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            color: white;
+            box-shadow: var(--shadow);
+            text-align: center;
+            padding-bottom: 2%;
+        }
+
+        .balance-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .balance-status {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .khata-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 12px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            max-width: 100%;
+            min-height: 48px;
+        }
+
+        .khata-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .khata-btn:hover::before {
+            left: 100%;
+        }
+
+        .khata-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-title {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+            padding: 2px 0;
+            line-height: 1.4;
+        }
+
+        .btn-desc {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 8px;
+            margin-bottom: 12px;
+            color: var(--dark-gray);
+            line-height: 1.4;
+        }
+
+        /* Profile Page Styles */
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+
+        .profile-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .profile-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 12px;
+            margin-top: 12px;
+            margin-bottom: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            min-height: 48px;
+        }
+
+        .profile-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .profile-btn:hover::before {
+            left: 100%;
+        }
+
+        .profile-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pin-section {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-top: 1rem;
+        }
+
+        .pin-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .pin-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 12px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pin-btn:hover {
+            background-color: #0d8043;
+        }
+
+        /* Support Page Styles */
+        .support-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            padding-top: 8px;
+        }
+
+        .support-card {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .support-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .support-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            min-height: 48px;
+        }
+
+        .support-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .support-btn:hover::before {
+            left: 100%;
+        }
+
+        .support-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--medium-gray);
+            padding-bottom: 1rem;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .faq-answer {
+            color: var(--dark-gray);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--secondary-color);
+            border-top: 1px solid var(--medium-gray);
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 0;
+            background: none;
+            border: none;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 25%;
+            position: relative;
+        }
+
+        .nav-btn.active {
+            color: var(--primary-color);
+        }
+
+        .nav-btn.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        .nav-btn i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7rem;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: var(--shadow-hover);
+            animation: notificationSlide 0.3s ease;
+        }
+
+        @keyframes notificationSlide {
+            from {
+                transform: translateX(-50%) translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.success {
+            background-color: var(--accent-color);
+        }
+
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Profile Update Form */
+        .profile-form {
+            display: none;
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.25);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-submit, .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-cancel {
+            background-color: var(--medium-gray);
+            color: var(--text-color);
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 600px) {
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .page-title {
+                font-size: 1.3rem;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Touch-friendly elements */
+        @media (hover: none) {
+            .category-card:active,
+            .khata-btn:active,
+            .profile-btn:active,
+            .support-btn:active,
+            .card-btn:active,
+            .pin-btn:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* High contrast for accessibility */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-color: #0b57d0;
+                --text-color: #000000;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Disclaimer Modal -->
+    <div id="disclaimerModal" class="disclaimer-modal">
+        <div class="disclaimer-content">
+            <h2>महत्वपूर्ण जानकारी</h2>
+            <p><strong>VANCE कंपनी का आधिकारिक ऐप</strong></p>
+            <p>यह ऐप VANCE कंपनी का आधिकारिक ऐप है और इसमें संवेदनशील जानकारी है।</p>
+            <ul>
+                <li>इस ऐप का उपयोग केवल उन लोगों द्वारा किया जा सकता है जिन्होंने काम का ठेका लिया है</li>
+                <li>कंपनी के आधिकारिक पार्टनर्स ही इस ऐप का उपयोग कर सकते हैं</li>
+                <li>इस ऐप की जानकारी किसी के साथ साझा न करें</li>
+                <li>अनधिकृत उपयोग के लिए कानूनी कार्रवाई की जा सकती है</li>
+            </ul>
+            <div class="disclaimer-checkbox">
+                <input type="checkbox" id="acceptTerms">
+                <label for="acceptTerms">मैं नियम और शर्तों को स्वीकार करता हूं</label>
+            </div>
+            <div class="disclaimer-actions">
+                <button id="acceptBtn" class="btn-accept" disabled>स्वीकार करें</button>
+                <button id="declineBtn" class="btn-decline">अस्वीकार करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIN Verification Modal -->
+    <div id="pinModal" class="modal">
+        <div class="modal-content">
+            <h2 id="pinModalTitle">पिन दर्ज करें</h2>
+            <div class="pin-container">
+                <div class="pin-dots">
+                    <div class="pin-dot"></div>
+                    <div class="pin-dot"></div>
+                    <div class="pin-dot"></div>
+                    <div class="pin-dot"></div>
+                </div>
+                <input type="password" id="pinInput" maxlength="6" placeholder="4-6 अंकों का पिन दर्ज करें">
+                <button id="pinSubmitBtn" class="pin-btn">जमा करें</button>
+                <p id="pinMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPI Registration Modal -->
+    <div id="upiModal" class="modal">
+        <div class="modal-content">
+            <h2>यूपीआई पंजीकरण आवश्यक</h2>
+            <p>आपकी राशि का इतिहास देखने के लिए, कृपया पहले अपना यूपीआई पंजीकृत करें।</p>
+            <button id="upiRegisterModalBtn" class="pin-btn">यूपीआई पंजीकरण करें</button>
+            <button id="upiCancelBtn" class="btn-cancel">रद्द करें</button>
+        </div>
+    </div>
+
+    <!-- No History Modal -->
+    <div id="noHistoryModal" class="modal">
+        <div class="modal-content">
+            <h2>कोई इतिहास उपलब्ध नहीं</h2>
+            <p>अभी तक कोई लेनदेन रिकॉर्ड नहीं किया गया है।</p>
+            <button id="noHistoryBtn" class="pin-btn">ठीक है</button>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="appContainer" class="app-container">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <header class="app-header">
+                <div class="logo-container">
+                    <svg class="logo-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 5C20 5 10 15 10 25C10 30 15 35 20 35C25 35 30 30 30 25C30 15 20 5 20 5Z" fill="#007bff"/>
+                        <path d="M15 20C15 20 17.5 22.5 20 22.5C22.5 22.5 25 20 25 20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <h1 class="logo-text">VANCE</h1>
+                </div>
+            </header>
+
+            <main class="page-content">
+                <div class="category-grid">
+                    <div class="category-card">
+                        <div class="card-badge">लोकप्रिय</div>
+                        <img src="https://picsum.photos/seed/floor/300/200.jpg" alt="Floor">
+                        <div class="card-content">
+                            <button class="card-btn" data-category="floor">फर्श</button>
+                            <div class="card-desc">घर के फर्श की सजावट</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <img src="https://picsum.photos/seed/kitchen/300/200.jpg" alt="Kitchen">
+                        <div class="card-content">
+                            <button class="card-btn" data-category="kitchen">रसोई</button>
+                            <div class="card-desc">आधुनिक रसोई डिज़ाइन</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <img src="https://picsum.photos/seed/bathroom/300/200.jpg" alt="Bathroom">
+                        <div class="card-content">
+                            <button class="card-btn" data-category="bathroom">बाथरूम</button>
+                            <div class="card-desc">आरामदायक बाथरूम</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <img src="https://picsum.photos/seed/parking/300/200.jpg" alt="Parking">
+                        <div class="card-content">
+                            <button class="card-btn" data-category="parking">पार्किंग</button>
+                            <div class="card-desc">सुरक्षित पार्किंग स्थान</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <img src="https://picsum.photos/seed/stairs/300/200.jpg" alt="Stairs">
+                        <div class="card-content">
+                            <button class="card-btn" data-category="stairs">सीढ़ी</button>
+                            <div class="card-desc">सुंदर सीढ़ी डिज़ाइन</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <img src="https://picsum.photos/seed/roof/300/200.jpg" alt="Roof">
+                        <div class="card-content">
+                            <button class="card-btn" data-category="roof">छत</button>
+                            <div class="card-desc">टिकाऊ छत निर्माण</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Khata Page -->
+        <div id="khataPage" class="page">
+            <header class="app-header">
+                <h1 class="page-title">खाता अनुभाग <span class="icon">💰</span></h1>
+            </header>
+
+            <main class="page-content">
+                <div class="balance-card">
+                    <div class="balance-label">वर्तमान शेष</div>
+                    <div class="balance-amount">₹0</div>
+                    <div class="balance-status">अंतिम अपडेट: आज, सुबह 10:30</div>
+                </div>
+
+                <div class="khata-container">
+                    <button class="khata-btn" id="receivedAmountBtn">
+                        <span class="btn-title">प्राप्त राशि</span>
+                    </button>
+                    <div class="btn-desc">यह वह राशि है जो आपको भुगतान जमा की गई है!</div>
+                    
+                    <button class="khata-btn" id="remainingAmountBtn">
+                        <span class="btn-title">शेष राशि</span>
+                    </button>
+                    <div class="btn-desc">यह वह राशि है जो अभी अगले भुगतान चक्र में जमा की जाएगी!</div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <header class="app-header">
+                <h1 class="page-title">प्रोफ़ाइल अपडेट अनुभाग</h1>
+            </header>
+
+            <main class="page-content">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profileName">राहुल कुमार</h3>
+                        <p id="profileEmail">rahul.kumar@example.com</p>
+                        <span class="profile-status" id="verificationStatus">सत्यापित</span>
+                    </div>
+                </div>
+
+                <div class="profile-container">
+                    <button class="profile-btn" id="upiRegisterBtn">
+                        <span class="btn-title">₹ 1 द्वारा यूपीआई पंजीकृत करें</span>
+                    </button>
+                    <div class="btn-desc">#1 की यूपीआई पंजीकरण से हम आपकी पहचान सत्यापित करते हैं कि हर उपयोगकर्ता वास्तविक और सुरक्षित है!</div>
+                    
+                    <button class="profile-btn" id="profileUpdateBtn">
+                        <span class="btn-title">प्रोफ़ाइल अपडेट करें</span>
+                    </button>
+                    <div class="btn-desc">अपडेट की गई प्रोफ़ाइल से आपकी पहचान सुरक्षित रहती है और हर ऑर्डर में तेज़ सेवा मिलती है!</div>
+                    
+                    <div class="profile-form" id="profileForm">
+                        <h3>प्रोफ़ाइल विवरण अपडेट करें</h3>
+                        <div class="form-group">
+                            <label for="userName">नाम</label>
+                            <input type="text" id="userName" placeholder="अपना पूरा नाम दर्ज करें">
+                        </div>
+                        <div class="form-group">
+                            <label for="userDob">जन्म तिथि</label>
+                            <input type="date" id="userDob">
+                        </div>
+                        <div class="form-group">
+                            <label for="userAadhar">आधार कार्ड नंबर</label>
+                            <input type="text" id="userAadhar" placeholder="12 अंकों का आधार नंबर" maxlength="12">
+                        </div>
+                        <div class="form-actions">
+                            <button id="saveProfileBtn" class="btn-submit">सहेजें</button>
+                            <button id="cancelProfileBtn" class="btn-cancel">रद्द करें</button>
+                        </div>
+                    </div>
+                    
+                    <div class="pin-section">
+                        <h3>सुरक्षा सेटिंग्स</h3>
+                        <button class="pin-btn" id="setPinBtn">पिन सेट करें</button>
+                        <button class="pin-btn" id="changePinBtn">पिन बदलें</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Support Page -->
+        <div id="supportPage" class="page">
+            <header class="app-header">
+                <h1 class="page-title">समर्थन अनुभाग</h1>
+            </header>
+
+            <main class="page-content">
+                <div class="support-container">
+                    <div class="support-card">
+                        <h3>संपर्क समर्थन</h3>
+                        <button class="support-btn" id="callBtn">
+                            <span class="btn-title">कॉल करें</span>
+                        </button>
+                        <div class="btn-desc">हम 24x7 आपके प्रश्नों और शिकायतों के लिए तैयार हैं!</div>
+                        
+                        <button class="support-btn" id="chatBtn">
+                            <span class="btn-title">चैट सहायता</span>
+                        </button>
+                        <div class="btn-desc">तत्काल सहायता के लिए चैट करें</div>
+                    </div>
+                    
+                    <div class="support-card">
+                        <h3>अक्सर पूछे जाने वाले प्रश्न</h3>
+                        <div class="faq-item">
+                            <div class="faq-question">क्या मैं अपना पिन बदल सकता हूँ?</div>
+                            <div class="faq-answer">हाँ, आप प्रोफ़ाइल अनुभाग में जाकर अपना पिन आसानी से बदल सकते हैं।</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">यूपीआई सत्यापन के लिए क्या करना पड़ेगा?</div>
+                            <div class="faq-answer">केवल ₹1 का भुगतान करें और आपका खाता सत्यापित हो जाएगा।</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">मेरा भुगतान सफल नहीं हुआ, अब क्या करें?</div>
+                            <div class="faq-answer">कोई बात नहीं, हमारे समर्थन टीम से संपर्क करें, वे आपकी सहायता करेंगे।</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-page="homePage">
+            <i class="fas fa-home"></i>
+            <span>होम</span>
+        </button>
+        <button class="nav-btn" data-page="profilePage">
+            <i class="fas fa-user"></i>
+            <span>प्रोफ़ाइल</span>
+        </button>
+        <button class="nav-btn" data-page="khataPage">
+            <i class="fas fa-briefcase"></i>
+            <span>खाता</span>
+        </button>
+        <button class="nav-btn" data-page="supportPage">
+            <i class="fas fa-headset"></i>
+            <span>समर्थन</span>
+        </button>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const pages = document.querySelectorAll('.page');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            const pinModal = document.getElementById('pinModal');
+            const pinInput = document.getElementById('pinInput');
+            const pinSubmitBtn = document.getElementById('pinSubmitBtn');
+            const pinMessage = document.getElementById('pinMessage');
+            const pinModalTitle = document.getElementById('pinModalTitle');
+            const appContainer = document.getElementById('appContainer');
+            const pinDots = document.querySelectorAll('.pin-dot');
+            
+            // Disclaimer Modal Elements
+            const disclaimerModal = document.getElementById('disclaimerModal');
+            const acceptTerms = document.getElementById('acceptTerms');
+            const acceptBtn = document.getElementById('acceptBtn');
+            const declineBtn = document.getElementById('declineBtn');
+            
+            // UPI Modal Elements
+            const upiModal = document.getElementById('upiModal');
+            const upiRegisterModalBtn = document.getElementById('upiRegisterModalBtn');
+            const upiCancelBtn = document.getElementById('upiCancelBtn');
+            
+            // No History Modal Elements
+            const noHistoryModal = document.getElementById('noHistoryModal');
+            const noHistoryBtn = document.getElementById('noHistoryBtn');
+            
+            // Profile Elements
+            const upiRegisterBtn = document.getElementById('upiRegisterBtn');
+            const profileUpdateBtn = document.getElementById('profileUpdateBtn');
+            const profileForm = document.getElementById('profileForm');
+            const saveProfileBtn = document.getElementById('saveProfileBtn');
+            const cancelProfileBtn = document.getElementById('cancelProfileBtn');
+            const setPinBtn = document.getElementById('setPinBtn');
+            const changePinBtn = document.getElementById('changePinBtn');
+            const profileName = document.getElementById('profileName');
+            const profileEmail = document.getElementById('profileEmail');
+            const verificationStatus = document.getElementById('verificationStatus');
+            
+            // Khata buttons
+            const receivedAmountBtn = document.getElementById('receivedAmountBtn');
+            const remainingAmountBtn = document.getElementById('remainingAmountBtn');
+            
+            // Support buttons
+            const callBtn = document.getElementById('callBtn');
+            const chatBtn = document.getElementById('chatBtn');
+            
+            // Category buttons
+            const categoryBtns = document.querySelectorAll('.card-btn');
+            
+            // Helper to check if disclaimer has been accepted
+            function isDisclaimerAccepted() {
+                return localStorage.getItem('disclaimerAccepted') === 'true';
+            }
+
+            // When navigating via back/forward (bfcache), browsers may restore the DOM
+            // including the modal's visible state. Use the pageshow event to re-check
+            // localStorage and hide the modal if the user already accepted.
+            window.addEventListener('pageshow', function (e) {
+                try {
+                    if (isDisclaimerAccepted() && disclaimerModal) {
+                        disclaimerModal.style.display = 'none';
+                    }
+                } catch (err) {
+                    // ignore
+                }
+            });
+            
+            // Check if PIN exists in localStorage
+            let userData = JSON.parse(localStorage.getItem('userData')) || {};
+            let pinAttempts = 0;
+            let maxAttempts = 3;
+            let isLocked = false;
+            
+            // Initialize app
+            function initApp() {
+                // Always attach event listeners first so modal buttons work on first load
+                setupEventListeners();
+
+                // Show disclaimer first if not accepted
+                if (!isDisclaimerAccepted()) {
+                    disclaimerModal.style.display = 'flex';
+                    return;
+                }
+
+                // Check if PIN is set
+                if (userData.pin) {
+                    // Show PIN verification modal
+                    showPinModal('verify');
+                } else {
+                    // No PIN set, show app
+                    appContainer.style.display = 'flex';
+                }
+
+                // Check for UPI verification status
+                checkUpiVerificationStatus();
+
+                // Load user profile data
+                loadUserProfile();
+
+                // Simulate data loading
+                setTimeout(() => {
+                    updateBalance();
+                }, 1000);
+            }
+            
+            // Setup event listeners
+            function setupEventListeners() {
+                // Disclaimer Modal
+                acceptTerms.addEventListener('change', () => {
+                    acceptBtn.disabled = !acceptTerms.checked;
+                });
+                
+                acceptBtn.addEventListener('click', () => {
+                    localStorage.setItem('disclaimerAccepted', 'true');
+                    disclaimerModal.style.display = 'none';
+                    
+                    // Check if PIN is set
+                    if (userData.pin) {
+                        showPinModal('verify');
+                    } else {
+                        appContainer.style.display = 'flex';
+                    }
+                });
+                
+                declineBtn.addEventListener('click', () => {
+                    // Close the app or redirect
+                    window.location.href = 'about:blank';
+                });
+                
+                // Navigation
+                navBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const targetPage = btn.getAttribute('data-page');
+                        switchPage(targetPage);
+                    });
+                });
+                
+                // PIN Modal
+                pinSubmitBtn.addEventListener('click', handlePinSubmit);
+                pinInput.addEventListener('input', updatePinDots);
+                pinInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        handlePinSubmit();
+                    }
+                });
+                
+                // UPI Modal
+                upiRegisterModalBtn.addEventListener('click', () => {
+                    window.location.href = 'upi.html?amount=1&purpose=verification';
+                });
+                
+                upiCancelBtn.addEventListener('click', () => {
+                    upiModal.style.display = 'none';
+                });
+                
+                // No History Modal
+                noHistoryBtn.addEventListener('click', () => {
+                    noHistoryModal.style.display = 'none';
+                });
+                
+                // Profile buttons
+                upiRegisterBtn.addEventListener('click', () => {
+                    window.location.href = 'upi.html?amount=1&purpose=verification';
+                });
+                
+                profileUpdateBtn.addEventListener('click', () => {
+                    profileForm.classList.toggle('active');
+                });
+                
+                saveProfileBtn.addEventListener('click', saveUserProfile);
+                cancelProfileBtn.addEventListener('click', () => {
+                    profileForm.classList.remove('active');
+                });
+                
+                setPinBtn.addEventListener('click', () => {
+                    showPinModal('set');
+                });
+                
+                changePinBtn.addEventListener('click', () => {
+                    showPinModal('change');
+                });
+                
+                // Khata buttons
+                receivedAmountBtn.addEventListener('click', () => {
+                    checkUppiVerificationAndShowHistory('received');
+                });
+                
+                remainingAmountBtn.addEventListener('click', () => {
+                    checkUppiVerificationAndShowHistory('remaining');
+                });
+                
+                // Support buttons
+                callBtn.addEventListener('click', () => {
+                    window.location.href = 'tel:+1234567890';
+                });
+                
+                chatBtn.addEventListener('click', () => {
+                    const formData = {
+                        action: 'chat_support',
+                        timestamp: new Date().toISOString()
+                    };
+                    sendDataToServer(formData);
+                    showNotification('समर्थन एजेंट जल्द ही आपसे संपर्क करेगा', 'success');
+                });
+                
+                // Category buttons - Redirect to category pages
+                categoryBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const category = btn.getAttribute('data-category');
+                        window.location.href = `category.html?cat=${category}`;
+                    });
+                });
+            }
+            
+            // Update PIN dots
+            function updatePinDots() {
+                const pinLength = pinInput.value.length;
+                pinDots.forEach((dot, index) => {
+                    if (index < pinLength) {
+                        dot.classList.add('filled');
+                    } else {
+                        dot.classList.remove('filled');
+                    }
+                });
+            }
+            
+            // Switch between pages
+            function switchPage(pageId) {
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                navBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                document.getElementById(pageId).classList.add('active');
+                document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+            }
+            
+            // Show PIN modal
+            function showPinModal(mode) {
+                pinModal.style.display = 'flex';
+                pinInput.value = '';
+                pinMessage.textContent = '';
+                updatePinDots();
+                
+                if (mode === 'verify') {
+                    pinModalTitle.textContent = 'पिन दर्ज करें';
+                    pinInput.placeholder = 'अपना पिन दर्ज करें';
+                } else if (mode === 'set') {
+                    pinModalTitle.textContent = 'पिन सेट करें';
+                    pinInput.placeholder = '4-6 अंकों का पिन सेट करें';
+                } else if (mode === 'change') {
+                    pinModalTitle.textContent = 'पिन बदलें';
+                    pinInput.placeholder = 'अपना वर्तमान पिन दर्ज करें';
+                }
+                
+                pinModal.dataset.mode = mode;
+                pinInput.focus();
+            }
+            
+            // Hide PIN modal
+            function hidePinModal() {
+                pinModal.style.display = 'none';
+            }
+            
+            // Handle PIN submission
+            function handlePinSubmit() {
+                const mode = pinModal.dataset.mode;
+                const enteredPin = pinInput.value;
+                
+                if (enteredPin.length < 4 || enteredPin.length > 6) {
+                    pinMessage.textContent = 'पिन 4-6 अंकों का होना चाहिए';
+                    pinMessage.style.color = 'red';
+                    return;
+                }
+                
+                if (mode === 'verify') {
+                    if (isLocked) {
+                        pinMessage.textContent = 'खाता लॉक हो गया है। कुछ देर बाद प्रयास करें।';
+                        pinMessage.style.color = 'red';
+                        return;
+                    }
+                    
+                    if (enteredPin === userData.pin) {
+                        hidePinModal();
+                        appContainer.style.display = 'flex';
+                        pinAttempts = 0;
+                        showNotification('पिन सफलतापूर्वक सत्यापित!', 'success');
+                    } else {
+                        pinAttempts++;
+                        if (pinAttempts >= maxAttempts) {
+                            isLocked = true;
+                            pinMessage.textContent = 'बहुत अधिक प्रयास। खाता लॉक हो गया।';
+                            pinMessage.style.color = 'red';
+                            setTimeout(() => {
+                                isLocked = false;
+                                pinAttempts = 0;
+                            }, 30000); // Unlock after 30 seconds
+                        } else {
+                            pinMessage.textContent = `गलत पिन। ${maxAttempts - pinAttempts} प्रयास शेष हैं।`;
+                            pinMessage.style.color = 'red';
+                        }
+                    }
+                } else if (mode === 'set') {
+                    userData.pin = enteredPin;
+                    localStorage.setItem('userData', JSON.stringify(userData));
+                    pinMessage.textContent = 'पिन सफलतापूर्वक सेट हो गया!';
+                    pinMessage.style.color = 'green';
+                    setTimeout(hidePinModal, 1500);
+                } else if (mode === 'change') {
+                    if (enteredPin === userData.pin) {
+                        pinModalTitle.textContent = 'नया पिन दर्ज करें';
+                        pinInput.placeholder = '4-6 अंकों का नया पिन दर्ज करें';
+                        pinInput.value = '';
+                        pinModal.dataset.mode = 'set_new';
+                        updatePinDots();
+                    } else {
+                        pinMessage.textContent = 'वर्तमान पिन गलत है';
+                        pinMessage.style.color = 'red';
+                    }
+                } else if (mode === 'set_new') {
+                    userData.pin = enteredPin;
+                    localStorage.setItem('userData', JSON.stringify(userData));
+                    pinMessage.textContent = 'पिन सफलतापूर्वक बदल गया!';
+                    pinMessage.style.color = 'green';
+                    setTimeout(hidePinModal, 1500);
+                }
+            }
+            
+            // Check UPI verification and show history
+            function checkUppiVerificationAndShowHistory(type) {
+                const upiVerified = localStorage.getItem('upiVerified') === 'true';
+                
+                if (!upiVerified) {
+                    upiModal.style.display = 'flex';
+                } else {
+                    noHistoryModal.style.display = 'flex';
+                }
+            }
+            
+            // Save user profile
+            function saveUserProfile() {
+                const name = document.getElementById('userName').value;
+                const dob = document.getElementById('userDob').value;
+                const aadhar = document.getElementById('userAadhar').value;
+                
+                if (!name || !dob || !aadhar) {
+                    showNotification('सभी फ़ील्ड भरें', 'error');
+                    return;
+                }
+                
+                if (aadhar.length !== 12 || isNaN(aadhar)) {
+                    showNotification('वैध आधार नंबर दर्ज करें', 'error');
+                    return;
+                }
+                
+                // Save to localStorage
+                userData.profile = {
+                    name: name,
+                    dob: dob,
+                    aadhar: aadhar
+                };
+                localStorage.setItem('userData', JSON.stringify(userData));
+                
+                // Update UI
+                profileName.textContent = name;
+                
+                // Hide form
+                profileForm.classList.remove('active');
+                
+                // Show success message
+                showNotification('प्रोफ़ाइल सफलतापूर्वक अपडेट किया गया!', 'success');
+                
+                // Send data to server
+                const formData = {
+                    action: 'profile_update',
+                    profile: userData.profile,
+                    timestamp: new Date().toISOString()
+                };
+                sendDataToServer(formData);
+            }
+            
+            // Load user profile
+            function loadUserProfile() {
+                if (userData.profile) {
+                    profileName.textContent = userData.profile.name;
+                    document.getElementById('userName').value = userData.profile.name || '';
+                    document.getElementById('userDob').value = userData.profile.dob || '';
+                    document.getElementById('userAadhar').value = userData.profile.aadhar || '';
+                }
+            }
+            
+            // Send data to server
+            function sendDataToServer(data) {
+                fetch('data_send.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(result => {
+                    console.log('Data successfully sent:', result);
+                })
+                .catch(error => {
+                    console.error('Error sending data:', error);
+                });
+            }
+            
+            // Show notification
+            function showNotification(message, type) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                // Add to DOM
+                document.body.appendChild(notification);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 3000);
+            }
+            
+            // Check UPI verification status
+            function checkUpiVerificationStatus() {
+                // Check if UPI is verified in localStorage
+                const upiVerified = localStorage.getItem('upiVerified') === 'true';
+                
+                if (upiVerified) {
+                    upiRegisterBtn.querySelector('.btn-title').textContent = 'यूपीआई सत्यापित ✓';
+                    upiRegisterBtn.style.backgroundColor = '#0f9d58';
+                    verificationStatus.textContent = 'सत्यापित';
+                    verificationStatus.style.backgroundColor = '#0f9d58';
+                } else {
+                    verificationStatus.textContent = 'असत्यापित';
+                    verificationStatus.style.backgroundColor = '#fbbc04';
+                }
+            }
+            
+            // Update balance (simulated)
+            function updateBalance() {
+                const balanceAmount = document.querySelector('.balance-amount');
+                if (balanceAmount) {
+                    // Set balance to zero as requested
+                    balanceAmount.textContent = '₹0';
+                }
+            }
+            
+            // Initialize the app
+            initApp();
+        });
+    </script>
+</body>
+</html>
